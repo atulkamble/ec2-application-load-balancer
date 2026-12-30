@@ -60,6 +60,7 @@ This will install Apache, start the webserver, and set a custom welcome page sho
 * Select **Application Load Balancer**
 * Name it `my-load-balancer`
 * Scheme: `internet-facing`
+* Select AlL AZ for mapping
 * Listener: HTTP (80)
 * Choose the same **Security Group** you created earlier
 
