@@ -33,14 +33,9 @@ While launching instances, in the **Advanced Details** section, paste the follow
 
 ```bash
 #!/bin/bash
-yum update -y
-yum install httpd -y
-systemctl start httpd
-systemctl enable httpd
-usermod -a -G apache ec2-user
-chmod 755 /var/www/html
-cd /var/www/html
-echo "<h1>hello from $(hostname -f) webserver</h1>" > /var/www/html/index.html
+dnf install -y httpd
+systemctl enable --now httpd
+echo "<h1>Web Server Running</h1> <h2>Hostname: $(hostname)</h2>" > /var/www/html/index.html
 ```
 
 This will install Apache, start the webserver, and set a custom welcome page showing the instance hostname.
