@@ -1,6 +1,6 @@
 # 📖 Public Application Load Balancer with EC2 Web Servers
 
-This guide walks you through deploying a public **Application Load Balancer (ALB)** in AWS with **3 EC2 instances** running a simple Apache web server. The ALB will distribute traffic to these instances.
+This guide walks you through deploying a public **Application Load Balancer (ALB)** in AWS with **2 EC2 instances** running a simple Apache web server. The ALB will distribute traffic to these instances.
 
 ---
 
@@ -16,7 +16,7 @@ This guide walks you through deploying a public **Application Load Balancer (ALB
 
 ### 1️⃣ Launch 3 EC2 Instances
 
-* **Instance Type:** `t2.micro`
+* **Instance Type:** `t3.micro`
 * **Key Pair:** Create a new key pair named `webserver.pem`
 * **Security Group:**
   Allow the following:
@@ -42,7 +42,18 @@ This will install Apache, start the webserver, and set a custom welcome page sho
 
 ---
 
-### 3️⃣ Create an Application Load Balancer
+### 3️⃣ Create a Target Group
+
+* Go to **Target Groups** in EC2 Console
+* Click **Create Target Group**
+* Type: `Instances`
+* Protocol: HTTP (80)
+* Health Check Path: `/index.html`
+* Register the **3 EC2 instances** launched earlier >> Select include as pending below
+
+---
+
+###  4️⃣ Create an Application Load Balancer
 
 * Go to **EC2 Console** → **Load Balancers**
 * Click **Create Load Balancer**
@@ -52,24 +63,9 @@ This will install Apache, start the webserver, and set a custom welcome page sho
 * Listener: HTTP (80)
 * Choose the same **Security Group** you created earlier
 
----
+### 5️⃣ Associate Target Group to Load Balancer
 
-### 4️⃣ Create a Target Group
-
-* Go to **Target Groups** in EC2 Console
-* Click **Create Target Group**
-* Type: `Instances`
-* Protocol: HTTP (80)
-* Health Check Path: `/index.html`
-* Register the **3 EC2 instances** launched earlier
-
----
-
-### 5️⃣ Attach Target Group to Load Balancer
-
-* Go back to your **Load Balancer**
-* In the **Listeners** section → **View/Edit rules**
-* Forward requests to the **target group** you just created
+* Select previously created Target Group while Launching Load Balancer
 
 ---
 
@@ -78,9 +74,13 @@ This will install Apache, start the webserver, and set a custom welcome page sho
 * Copy the **DNS name** of the Load Balancer (from Load Balancer details)
 * Open it in your browser:
   `http://<load-balancer-dns-name>`
+* example: http://myloadbalancer-427065014.us-east-1.elb.amazonaws.com/  
 
 You should see a message like:
-`hello from ip-172-31-XX-XX webserver`
+```
+Web Server Running 
+Hostname: ip-172-31-30-133.ec2.internal
+```
 
 ---
 
