@@ -69,8 +69,14 @@ This will install Apache, start the webserver, and set a custom welcome page sho
 * Select previously created Target Group while Launching Load Balancer
 
 ---
+### 6️⃣ Associate Target Group to Load Balancer
 
-### 6️⃣ Test the Setup
+* Check Security Group of Load Balancer
+* Add Rule >> Inbound >> http, https
+
+---
+
+### 7 Test the Setup
 
 * Copy the **DNS name** of the Load Balancer (from Load Balancer details)
 * Open it in your browser:
